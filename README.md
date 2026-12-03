@@ -50,13 +50,13 @@ The root volume grew to about 48 GB. I then reran the installer with the overwri
 
 ## Proof it works
 
-![Wazuh overview page showing one active agent](images/01-overview.png)
+![Wazuh overview page showing one active agent](images/wazuh-dashboard.png)
 *Wazuh dashboard overview, showing the connected Windows agent.*
 
-![Wazuh Agents page showing the Windows VM as active](images/02-agents.png)
+![Wazuh Agents page showing the Windows VM as active](images/wazuh-agents.png)
 *Agents page, showing the Windows VM enrolled and Active.*
 
-![Threat Hunting view filtered to the Windows agent](images/03-threat-hunting.png)
+![Threat Hunting view filtered to the Windows agent](images/wazuh-threat-hunting.png)
 *Threat Hunting view filtered to agent ID 001, showing events arriving from the Windows VM.*
 
 ## What I learned / next steps

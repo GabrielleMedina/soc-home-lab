@@ -32,9 +32,11 @@ I built this home lab to get hands-on experience with how attacks are carried ou
 
 5. **Confirmed logs arrive.** I confirmed the pipeline worked by filtering the Threat Hunting view to the Windows agent and seeing its events arrive in Wazuh. Wazuh also flagged about 496 vulnerabilities on the unpatched Windows image. I expected a high number for an image that hasn't been fully updated, and in a real environment I would prioritize the Critical and High findings first.
 
-6. Added Sysmon. Windows' default logs don't show much about what runs on a machine, so I installed Sysmon on the Windows VM. Sysmon is a free Microsoft tool that records details like which programs start and which program launched them. Before installing it, I checked the file's digital signature to confirm it was signed by Microsoft and not changed. Sysmon writes its events to its own Windows log channel, so I added that channel to the Wazuh agent's ossec.conf file and restarted the agent. The agent then started reading Sysmon's events and sending them to Wazuh.
+6. **Added Sysmon.** Windows' default logs don't show much about what runs on a machine, so I installed Sysmon on the Windows VM. Sysmon is a free Microsoft tool that records details like which programs start and which program launched them. Before installing it, I checked the file's digital signature to confirm it was signed by Microsoft and not changed. Sysmon writes its events to its own Windows log channel, so I added that channel to the Wazuh agent's `ossec.conf` file and restarted the agent. The agent then started reading Sysmon's events and sending them to Wazuh. My notes on the Windows logon events I looked at are in the [Windows logon events cheat sheet](windows-event-cheatsheet.md).
 
-## A problem I hit
+## Problems I hit
+
+### 1. Wazuh install failed: disk full
 
 **What failed:** The Wazuh installer stopped partway through and rolled itself back with a "disk full" error while unpacking the dashboard package.
 
@@ -50,6 +52,16 @@ The root volume grew to about 48 GB. I then reran the installer with the overwri
 
 **What I learned:** Check the actual size of the root volume before installing something large. A big virtual disk doesn't help if the operating system only uses part of it.
 
+### 2. No Sysmon events: wrong channel name
+
+**What failed:** After I added Sysmon, no Sysmon events showed up in the Wazuh dashboard. My first edit to the agent's config also stopped the agent from starting, so I restored my backup copy of `ossec.conf` and redid the change.
+
+**How I found the cause:** I read the agent's log (`ossec.log`). It showed error 15007 for the Sysmon channel. I had typed the channel as `Microsoft-Windows-Sysmon` and left off `/Operational`, so Windows couldn't find it.
+
+**How I fixed it:** I corrected the channel name to `Microsoft-Windows-Sysmon/Operational`, restarted the agent, and checked the log again. It then showed the agent analyzing the correct channel with no new error, and Sysmon events started showing up in the dashboard.
+
+**What I learned:** The exact channel name matters, and the agent's log tells you what went wrong. I also learned to back up a config file before editing it.
+
 ## Proof it works
 
 ![Wazuh overview page showing one active agent](images/wazuh-dashboard.png)
@@ -64,6 +76,6 @@ The root volume grew to about 48 GB. I then reran the installer with the overwri
 ## What I learned / next steps
 
 - **Networking basics have real effects.** Isolation, static IPs, and the lack of DHCP on an Internal Network decided how the whole lab had to be built.
-- **Troubleshooting means reading logs.** The installer's own log and a simple `df -h` located the disk problem faster than guessing.
+- **Troubleshooting means reading logs.** The installer's own log, the agent's log, and a simple `df -h` located both problems faster than guessing.
 - **Vulnerability counts need context.** A large number of findings on an unpatched machine is expected, and the useful step is prioritizing by severity.
-- **Next:** install Sysmon on the Windows VM and send its logs to Wazuh, run a controlled attack simulation from Kali against the Windows VM, and write up how I detected it, mapped to MITRE ATT&CK.
+- **Next:** run a controlled attack simulation from Kali against the Windows VM, and write up how I detected it, mapped to MITRE ATT&CK.

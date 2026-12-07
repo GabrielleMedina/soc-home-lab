@@ -32,6 +32,8 @@ I built this home lab to get hands-on experience with how attacks are carried ou
 
 5. **Confirmed logs arrive.** I confirmed the pipeline worked by filtering the Threat Hunting view to the Windows agent and seeing its events arrive in Wazuh. Wazuh also flagged about 496 vulnerabilities on the unpatched Windows image. I expected a high number for an image that hasn't been fully updated, and in a real environment I would prioritize the Critical and High findings first.
 
+6. Added Sysmon. Windows' default logs don't show much about what runs on a machine, so I installed Sysmon on the Windows VM. Sysmon is a free Microsoft tool that records details like which programs start and which program launched them. Before installing it, I checked the file's digital signature to confirm it was signed by Microsoft and not changed. Sysmon writes its events to its own Windows log channel, so I added that channel to the Wazuh agent's ossec.conf file and restarted the agent. The agent then started reading Sysmon's events and sending them to Wazuh.
+
 ## A problem I hit
 
 **What failed:** The Wazuh installer stopped partway through and rolled itself back with a "disk full" error while unpacking the dashboard package.

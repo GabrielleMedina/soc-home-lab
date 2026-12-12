@@ -26,3 +26,20 @@ One alert also flagged a "possible pass-the-hash" attempt based on NTLM authenti
 Wazuh's own rule also tagged this event with T1550.002 (Pass the Hash). I'm not including that one, since it doesn't match what actually happened, a real password was used, not a stolen hash, and I believe this tag was a false positive caused by NTLM authentication being normal in a workgroup environment.
 
 **What I'd do next:** I would lock the `labuser` account and reset its password. In a real SOC, if I were Tier 1, I likely wouldn't have permission to lock an admin account myself, so I'd escalate to Tier 2. I'd also block the source IP the attack came from, even though IP addresses are low on the Pyramid of Pain and easy for an attacker to change, blocking it still disrupts the attack for the time being and raises the cost of continuing. Longer term, I'd flag that RDP should be restricted so only trusted internal sources can reach it at all, rather than being open to any machine on the network, since that's what let the attack reach the account in the first place.
+
+**Proof:**
+
+![Hydra attack output showing a valid password found](images/hydra-attack.png)
+*THC-Hydra output from Kali, showing the completed run and the one valid password found.*
+
+![Sequence of alerts in Wazuh for the attack](images/wazuh-alert-sequence.png)
+*Wazuh Threat Hunting view showing the failed logons, the correlation alert, and the successful logon in sequence.*
+
+![Successful RDP logon event showing source and destination IPs](images/wazuh-successful-logon-ip.png)
+*Successful remote logon event (92657), showing the attacker's source IP (10.10.10.10) and the target (10.10.10.20).*
+
+![Possible pass-the-hash alert investigated as a false positive](images/wazuh-pass-the-hash.png)
+*The "possible pass-the-hash" alert triggered by NTLM authentication, which I determined was a false positive caused by the lab's workgroup setup rather than an actual pass-the-hash attack.*
+
+![Possible pass-the-hash alert investigated as a false positive](images/wazuh-pass-the-hash.png)
+*The "possible pass-the-hash" alert triggered by NTLM authentication, which I determined was a false positive caused by the lab's workgroup setup rather than an actual pass-the-hash attack.*

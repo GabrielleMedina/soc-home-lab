@@ -29,16 +29,16 @@ Wazuh's own rule also tagged this event with T1550.002 (Pass the Hash). I'm not 
 
 **Proof:**
 
-![Hydra attack output showing a valid password found](images/hydra-attack.png)
+![Hydra attack output showing a valid password found](../images/hydra-attack.png)
 *THC-Hydra output from Kali, showing the completed run and the one valid password found.*
 
-![Sequence of alerts in Wazuh for the attack](images/wazuh-alert-sequence.png)
+![Sequence of alerts in Wazuh for the attack](../images/wazuh-alert-sequence.png)
 *Wazuh Threat Hunting view showing the failed logons, the correlation alert, and the successful logon in sequence.*
 
-![Successful RDP logon event showing source and destination IPs](images/wazuh-successful-logon-ip.png)
+![Successful RDP logon event showing source and destination IPs](../images/wazuh-successful-logon-ip.png)
 *Successful remote logon event (92657), showing the attacker's source IP (10.10.10.10) and the target (10.10.10.20).*
 
-![Possible pass-the-hash alert investigated as a false positive](images/wazuh-pass-the-hash.png)
+![Possible pass-the-hash alert investigated as a false positive](../images/wazuh-pass-the-hash.png)
 *The "possible pass-the-hash" alert triggered by NTLM authentication, which I determined was a false positive caused by the lab's workgroup setup rather than an actual pass-the-hash attack.*
 
 ![Possible pass-the-hash alert investigated as a false positive](images/wazuh-pass-the-hash.png)

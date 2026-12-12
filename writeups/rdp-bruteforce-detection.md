@@ -40,6 +40,3 @@ Wazuh's own rule also tagged this event with T1550.002 (Pass the Hash). I'm not 
 
 ![Possible pass-the-hash alert investigated as a false positive](../images/wazuh-pass-the-hash.png)
 *The "possible pass-the-hash" alert triggered by NTLM authentication, which I determined was a false positive caused by the lab's workgroup setup rather than an actual pass-the-hash attack.*
-
-![Possible pass-the-hash alert investigated as a false positive](images/wazuh-pass-the-hash.png)
-*The "possible pass-the-hash" alert triggered by NTLM authentication, which I determined was a false positive caused by the lab's workgroup setup rather than an actual pass-the-hash attack.*

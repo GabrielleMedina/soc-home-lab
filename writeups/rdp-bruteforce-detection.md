@@ -2,7 +2,7 @@
 
 **What happened:** I wanted to test the SIEM when faced with a possible brute force attack. Before I could do that I had to enable port 3389 on the Windows VM so I could start attacking. After that I used THC-Hydra from the Kali Linux machine to test it, simulating the attack by having `passwords.txt` contain 9 incorrect passwords and one correct password, to see what would happen.
 
-**When:** [fill in your date]
+**When:** December 8, 2026
 
 **How I know (the evidence trail):** I found an evidence trail from Wazuh with these alerts, in order:
 
